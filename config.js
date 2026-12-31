@@ -1,43 +1,25 @@
 /**
- * KONFIGURACJA LOKALU — KEBAB HUT BD
- * Tutaj w jednym miejscu łatwo zmienisz adres, telefon, godziny otwarcia i linki.
+ * KONFIGURACJA LOKALU — KEBAB HUT BD (Biłgoraj)
  */
 window.SITE_CONFIG = {
   brandName: "KEBAB HUT BD",
-  tagline: "Prawdziwy kebab — na miejscu i na wynos",
-
-  // Dane lokalu KEBAB HUT BD w Biłgoraju
   contact: {
     addressLine1: "ul. Tadeusza Kościuszki 35",
     addressLine2: "23-400 Biłgoraj",
     phoneDisplay: "+48 693 597 792",
     phoneHref: "tel:+48693597792",
-    email: "",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=KEBAB+HUT+BD+Tadeusza+Ko%C5%9Bciuszki+35+23-400+Bi%C5%82goraj",
-    facebookUrl: "",
-    instagramUrl: "",
   },
 
   hours: [
     { days: "Poniedziałek – Sobota", time: "10:00 – 23:00" },
     { days: "Niedziela", time: "12:00 – 22:00" },
   ],
-
-  // Dodatkowe informacje wyświetlane w sekcji "Na miejscu i na wynos"
-  highlights: [
-    "Na miejscu i na wynos",
-    "Świeże warzywa i autorskie sosy",
-    "Opakowanie na wynos: 1 zł",
-    "Menu w wersjach mięsnych i wege",
-  ],
-
-  // Ustaw na false, gdy uzupełnisz już prawdziwy adres, telefon i godziny otwarcia
-  showPlaceholderNotice: false,
 };
 
 /**
- * PEŁNE MENU KEBAB HUT BD (pozycje 1–45 zgodne z tablicami graficznymi)
+ * PEŁNE MENU KEBAB HUT BD (pozycje 1–45)
  */
 window.MENU_DATA = [
   {
@@ -48,36 +30,11 @@ window.MENU_DATA = [
     image: "assets/crops/pita.jpg",
     columns: ["Mały", "Średni", "Duży", "Mega"],
     items: [
-      {
-        num: 1,
-        name: "Pita Kebab",
-        desc: "mięso, surówka, sos",
-        prices: [17, 23, 27, 31],
-      },
-      {
-        num: 2,
-        name: "Pita Kebab plus Ser",
-        desc: "mięso, surówka, sos, ser",
-        prices: [19, 25, 28, 32],
-      },
-      {
-        num: 3,
-        name: "Pita Kebab Samo Mięso",
-        desc: "mięso, sos",
-        prices: [20, 26, 30, 35],
-      },
-      {
-        num: 4,
-        name: "Pita Kebab Amerykański",
-        desc: "mięso, frytki, sos",
-        prices: [20, 25, 28, 34],
-      },
-      {
-        num: 5,
-        name: "Pita Kebab Holenderski",
-        desc: "mięso, frytki, sos, surówka, ser",
-        prices: [20, 24, 27, 33],
-      },
+      { num: 1, name: "Pita Kebab", desc: "mięso, surówka, sos", prices: [17, 23, 27, 31] },
+      { num: 2, name: "Pita Kebab plus Ser", desc: "mięso, surówka, sos, ser", prices: [19, 25, 28, 32] },
+      { num: 3, name: "Pita Kebab Samo Mięso", desc: "mięso, sos", prices: [20, 26, 30, 35] },
+      { num: 4, name: "Pita Kebab Amerykański", desc: "mięso, frytki, sos", prices: [20, 25, 28, 34] },
+      { num: 5, name: "Pita Kebab Holenderski", desc: "mięso, frytki, sos, surówka, ser", prices: [20, 24, 27, 33] },
       {
         num: 6,
         name: "Kebab HUT Special",
@@ -92,69 +49,28 @@ window.MENU_DATA = [
     id: "dania",
     title: "Dania Kebab",
     accentWord: "Kebab",
-    badge: "Na talerzu",
+    badge: "Podane na talerzu",
     image: "assets/crops/dania.jpg",
     columns: ["Mały", "Duży"],
     items: [
-      {
-        num: 7,
-        name: "Kebab Danie",
-        desc: "mięso, surówka, frytki, sos",
-        prices: [30, 35],
-      },
-      {
-        num: 8,
-        name: "Kebab Danie Samo Mięso",
-        desc: "mięso, frytki, sos / mięso, surówka, sos",
-        prices: [35, 40],
-      },
-      {
-        num: 9,
-        name: "Specjał Danie",
-        desc: "mięso, surówka, frytki, sos, ser",
-        prices: [null, 50],
-        special: true,
-      },
+      { num: 7, name: "Kebab Danie", desc: "mięso, surówka, frytki, sos", prices: [30, 35] },
+      { num: 8, name: "Kebab Danie Samo Mięso", desc: "mięso, frytki, sos / mięso, surówka, sos", prices: [35, 40] },
+      { num: 9, name: "Specjał Danie", desc: "mięso, surówka, frytki, sos, ser", prices: [null, 50], special: true },
     ],
   },
   {
     id: "tortilla",
     title: "Tortilla Kebab",
     accentWord: "Kebab",
-    badge: "Zwijany na gorąco",
+    badge: "Zwijana na gorąco",
     image: "assets/crops/tortilla.jpg",
     columns: ["Średni", "Duży", "Mega"],
     items: [
-      {
-        num: 10,
-        name: "Tortilla Kebab",
-        desc: "mięso, surówka, sos",
-        prices: [24, 27, 31],
-      },
-      {
-        num: 11,
-        name: "Tortilla Kebab Serowy",
-        desc: "mięso, surówka, sos, ser",
-        prices: [26, 29, 33],
-      },
-      {
-        num: 12,
-        name: "Tortilla Kebab Samo Mięso",
-        desc: "mięso, sos",
-        prices: [25, 30, 36],
-      },
-      {
-        num: 13,
-        name: "Tortilla Kebab Holenderski",
-        desc: "mięso, frytki, sos, ser, surówka",
-        prices: [24, 28, 36],
-      },
-      {
-        num: 14,
-        name: "Tortilla Kebab Amerykański",
-        desc: "mięso, frytki, sos",
-        prices: [25, 28, 34],
-      },
+      { num: 10, name: "Tortilla Kebab", desc: "mięso, surówka, sos", prices: [24, 27, 31] },
+      { num: 11, name: "Tortilla Kebab Serowy", desc: "mięso, surówka, sos, ser", prices: [26, 29, 33] },
+      { num: 12, name: "Tortilla Kebab Samo Mięso", desc: "mięso, sos", prices: [25, 30, 36] },
+      { num: 13, name: "Tortilla Kebab Holenderski", desc: "mięso, frytki, sos, ser, surówka", prices: [24, 28, 36] },
+      { num: 14, name: "Tortilla Kebab Amerykański", desc: "mięso, frytki, sos", prices: [25, 28, 34] },
       {
         num: 15,
         name: "Tortilla Kebab",
@@ -174,12 +90,7 @@ window.MENU_DATA = [
     firstColLabel: "Wariant",
     columns: ["Cena w zł"],
     items: [
-      {
-        num: 16,
-        name: "Kapsalon",
-        desc: "mięso, frytki, surówka, sos, ser",
-        prices: [25],
-      },
+      { num: 16, name: "Kapsalon", desc: "mięso, frytki, surówka, sos, ser", prices: [25] },
       {
         num: 17,
         name: "Kapsalon Super",
@@ -198,18 +109,8 @@ window.MENU_DATA = [
     image: "assets/crops/box.jpg",
     columns: ["Mały", "Duży"],
     items: [
-      {
-        num: 18,
-        name: "Kebab Box",
-        desc: "mięso, surówka, sos",
-        prices: [22, 26],
-      },
-      {
-        num: 19,
-        name: "Kebab Box Samo Mięso",
-        desc: "mięso, frytki, sos / mięso, surówka, sos",
-        prices: [27, 31],
-      },
+      { num: 18, name: "Kebab Box", desc: "mięso, surówka, sos", prices: [22, 26] },
+      { num: 19, name: "Kebab Box Samo Mięso", desc: "mięso, frytki, sos / mięso, surówka, sos", prices: [27, 31] },
       {
         num: 20,
         name: "Kebab Box",
@@ -224,34 +125,14 @@ window.MENU_DATA = [
     id: "bulka",
     title: "Bułka Kebab",
     accentWord: "Kebab",
-    badge: "Chrupiąca bułka z sezamem",
+    badge: "Chrupiąca z sezamem",
     image: "assets/crops/bulka.jpg",
     columns: ["Mały", "Duży"],
     items: [
-      {
-        num: 21,
-        name: "Bułka Kebab",
-        desc: "mięso, surówka, sos",
-        prices: [24, 28],
-      },
-      {
-        num: 22,
-        name: "Bułka Kebab Samo Mięso",
-        desc: "mięso, sos",
-        prices: [30, 33],
-      },
-      {
-        num: 23,
-        name: "Bułka Kebab Amerykański",
-        desc: "mięso, frytki, sos",
-        prices: [26, 29],
-      },
-      {
-        num: 24,
-        name: "Bułka Kebab Holenderski",
-        desc: "mięso, frytki, sos, ser, surówka",
-        prices: [27, 30],
-      },
+      { num: 21, name: "Bułka Kebab", desc: "mięso, surówka, sos", prices: [24, 28] },
+      { num: 22, name: "Bułka Kebab Samo Mięso", desc: "mięso, sos", prices: [30, 33] },
+      { num: 23, name: "Bułka Kebab Amerykański", desc: "mięso, frytki, sos", prices: [26, 29] },
+      { num: 24, name: "Bułka Kebab Holenderski", desc: "mięso, frytki, sos, ser, surówka", prices: [27, 30] },
     ],
   },
   {
@@ -262,24 +143,9 @@ window.MENU_DATA = [
     image: "assets/crops/wege.jpg",
     columns: ["Mały", "Duży"],
     items: [
-      {
-        num: 25,
-        name: "Pita Wegetariańska",
-        desc: "",
-        prices: [15, 18],
-      },
-      {
-        num: 26,
-        name: "Wegetariańskie z frytkami",
-        desc: "",
-        prices: [18, 21],
-      },
-      {
-        num: 27,
-        name: "Sałatka",
-        desc: "",
-        prices: [null, 22],
-      },
+      { num: 25, name: "Pita Wegetariańska", desc: "", prices: [15, 18] },
+      { num: 26, name: "Wegetariańskie z frytkami", desc: "", prices: [18, 21] },
+      { num: 27, name: "Sałatka", desc: "", prices: [null, 22] },
     ],
   },
   {
@@ -290,36 +156,11 @@ window.MENU_DATA = [
     image: "assets/crops/przekaski.jpg",
     columns: ["Mały", "Duży"],
     items: [
-      {
-        num: 28,
-        name: "Frytki",
-        desc: "",
-        prices: [12, 15],
-      },
-      {
-        num: 29,
-        name: "Frytki z serem",
-        desc: "",
-        prices: [14, 17],
-      },
-      {
-        num: 30,
-        name: "Frytki, mięso, sos",
-        desc: "",
-        prices: [17, 20],
-      },
-      {
-        num: 31,
-        name: "Stripsy z kurczaka i frytki",
-        desc: "",
-        prices: [null, 22],
-      },
-      {
-        num: 32,
-        name: "Nuggetsy i frytki",
-        desc: "",
-        prices: [null, 22],
-      },
+      { num: 28, name: "Frytki", desc: "", prices: [12, 15] },
+      { num: 29, name: "Frytki z serem", desc: "", prices: [14, 17] },
+      { num: 30, name: "Frytki, mięso, sos", desc: "", prices: [17, 20] },
+      { num: 31, name: "Stripsy z kurczaka i frytki", desc: "", prices: [null, 22] },
+      { num: 32, name: "Nuggetsy i frytki", desc: "", prices: [null, 22] },
       {
         num: 33,
         name: "",
@@ -393,36 +234,8 @@ window.SAUCES_DATA = [
   },
   {
     name: "Ketchup",
-    note: "Pomidorowy klasyk — idealny do frytek",
+    note: "Pomidorowy klasyk do frytek i mięsa",
     level: "Łagodny",
     image: "assets/crops/sos-ketchup.jpg",
-  },
-];
-
-window.MENU_BOARDS = [
-  {
-    title: "Pita Kebab & Dania Kebab",
-    range: "Pozycje 1–9",
-    src: "assets/menu-boards/01-pita-i-dania.jpg",
-  },
-  {
-    title: "Tortilla Kebab & Kapsalon",
-    range: "Pozycje 10–17",
-    src: "assets/menu-boards/02-tortilla-i-kapsalon.jpg",
-  },
-  {
-    title: "Box Kebab & Bułka Kebab",
-    range: "Pozycje 18–24 + opakowanie",
-    src: "assets/menu-boards/03-box-i-bulka.jpg",
-  },
-  {
-    title: "Wegetariańskie & Przekąski",
-    range: "Pozycje 25–34",
-    src: "assets/menu-boards/04-wegetarianskie-i-przekaski.jpg",
-  },
-  {
-    title: "Napoje, Dodatki & Sosy",
-    range: "Pozycje 35–45 + sosy",
-    src: "assets/menu-boards/05-napoje-dodatki-sosy.jpg",
   },
 ];

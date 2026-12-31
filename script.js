@@ -2,14 +2,12 @@
   const cfg = window.SITE_CONFIG;
   const menuData = window.MENU_DATA || [];
   const saucesData = window.SAUCES_DATA || [];
-  const boardsData = window.MENU_BOARDS || [];
 
   let activeCategory = "all";
   let searchQuery = "";
-  let currentBoardIdx = 0;
 
   /* -------------------------------------------------------
-     1. Uzupełnienie danych kontaktowych i godzin z config.js
+     1. Dane lokalu + status Otwarte / Zamknięte (czas PL)
      ------------------------------------------------------- */
   function hydrateSiteConfig() {
     if (!cfg) return;
@@ -17,15 +15,13 @@
     const headerPhoneLink = document.getElementById("headerPhoneLink");
     const headerPhoneText = document.getElementById("headerPhoneText");
     if (headerPhoneLink && headerPhoneText) {
-      headerPhoneLink.href = cfg.contact.phoneHref || "#kontakt";
+      headerPhoneLink.href = cfg.contact.phoneHref;
       headerPhoneText.textContent = cfg.contact.phoneDisplay;
     }
 
     const addr1 = document.getElementById("contactAddress1");
     const addr2 = document.getElementById("contactAddress2");
     const phone = document.getElementById("contactPhone");
-    const emailRow = document.getElementById("contactEmailRow");
-    const emailEl = document.getElementById("contactEmail");
     const mapsBtn = document.getElementById("mapsBtn");
 
     if (addr1) addr1.textContent = cfg.contact.addressLine1;
@@ -34,61 +30,75 @@
       phone.textContent = cfg.contact.phoneDisplay;
       phone.href = cfg.contact.phoneHref;
     }
-    if (cfg.contact.email && emailRow && emailEl) {
-      emailRow.hidden = false;
-      emailEl.textContent = cfg.contact.email;
-      emailEl.href = `mailto:${cfg.contact.email}`;
-    }
-    if (mapsBtn && cfg.contact.googleMapsUrl) {
-      mapsBtn.href = cfg.contact.googleMapsUrl;
-    }
-
-    const highlightsWrap = document.getElementById("contactHighlights");
-    if (highlightsWrap && Array.isArray(cfg.highlights)) {
-      highlightsWrap.innerHTML = cfg.highlights
-        .map((text) => `<span class="highlight-chip">${escapeHtml(text)}</span>`)
-        .join("");
-    }
+    if (mapsBtn) mapsBtn.href = cfg.contact.googleMapsUrl;
 
     const hoursList = document.getElementById("hoursList");
     if (hoursList && Array.isArray(cfg.hours)) {
       hoursList.innerHTML = cfg.hours
         .map(
-          (row) => `
-          <li>
-            <span class="hours-days">${escapeHtml(row.days)}</span>
-            <span class="hours-time">${escapeHtml(row.time)}</span>
-          </li>`
+          (row) =>
+            `<li><span>${escapeHtml(row.days)}</span><strong>${escapeHtml(row.time)}</strong></li>`
         )
         .join("");
     }
 
-    const placeholderNotice = document.getElementById("placeholderNotice");
-    if (placeholderNotice) {
-      placeholderNotice.hidden = !cfg.showPlaceholderNotice;
-    }
-
     const yearEl = document.getElementById("footerYear");
-    if (yearEl) {
-      yearEl.textContent = String(new Date().getFullYear());
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+    updateLiveOpenStatus();
+  }
+
+  function updateLiveOpenStatus() {
+    try {
+      const now = new Date();
+      const parts = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Europe/Warsaw",
+        weekday: "short",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      }).formatToParts(now);
+
+      const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+      const hour = Number(map.hour);
+      const minute = Number(map.minute);
+      const totalMins = hour * 60 + minute;
+      const isSunday = map.weekday === "Sun";
+
+      const openMins = isSunday ? 12 * 60 : 10 * 60;
+      const closeMins = isSunday ? 22 * 60 : 23 * 60;
+      const isOpen = totalMins >= openMins && totalMins < closeMins;
+
+      const label = isOpen
+        ? isSunday
+          ? "Otwarte teraz • do 22:00"
+          : "Otwarte teraz • do 23:00"
+        : isSunday
+        ? "Obecnie zamknięte • Ndz 12:00–22:00"
+        : "Obecnie zamknięte • Pon–Sob 10:00–23:00";
+
+      const topEl = document.getElementById("liveStatusTop");
+      const cardEl = document.getElementById("liveStatusCard");
+      [topEl, cardEl].forEach((el) => {
+        if (!el) return;
+        el.textContent = label;
+        el.classList.toggle("is-closed", !isOpen);
+      });
+    } catch {
+      // Pozostaw domyślny tekst w przypadku starszej przeglądarki
     }
   }
 
   /* -------------------------------------------------------
-     2. Zakładki kategorii + renderowanie pełnego menu
+     2. Zakładki kategorii + renderowanie karty menu
      ------------------------------------------------------- */
   function renderCategoryTabs() {
     const tabsEl = document.getElementById("categoryTabs");
     if (!tabsEl) return;
 
-    const totalCount = menuData.reduce((sum, cat) => sum + cat.items.length, 0);
     const tabs = [
-      { id: "all", label: "Wszystkie", count: totalCount },
-      ...menuData.map((cat) => ({
-        id: cat.id,
-        label: cat.title,
-        count: cat.items.length,
-      })),
+      { id: "all", label: "Wszystkie" },
+      ...menuData.map((cat) => ({ id: cat.id, label: cat.title })),
     ];
 
     tabsEl.innerHTML = tabs
@@ -100,10 +110,7 @@
           data-cat="${t.id}"
           role="tab"
           aria-selected="${t.id === activeCategory}"
-        >
-          <span>${escapeHtml(t.label)}</span>
-          <span class="cat-tab-count">${t.count}</span>
-        </button>`
+        >${escapeHtml(t.label)}</button>`
       )
       .join("");
 
@@ -170,7 +177,6 @@
     }
 
     if (emptyBox) emptyBox.hidden = true;
-
     const singleCatMode = activeCategory !== "all" || filteredCats.length === 1;
 
     container.innerHTML = filteredCats
@@ -208,7 +214,7 @@
                 <td>
                   <div class="dish-cell">
                     <span class="dish-num">${item.num}</span>
-                    <div class="dish-info">
+                    <div>
                       <div class="dish-name">${namePart}${highlightPart}</div>
                       ${descPart}
                     </div>
@@ -220,13 +226,13 @@
           .join("");
 
         return `
-          <article class="menu-category-card${isWide ? " span-wide" : ""}" id="cat-${cat.id}">
-            <div class="cat-banner">
-              <div class="cat-banner-text">
-                <span class="cat-banner-badge">${escapeHtml(cat.badge)}</span>
-                <h3 class="cat-banner-title">${formatBannerTitle(cat.title, cat.accentWord)}</h3>
+          <article class="menu-card${isWide ? " span-wide" : ""}" id="cat-${cat.id}">
+            <div class="menu-card-head">
+              <div class="menu-card-title-wrap">
+                <span class="menu-card-badge">${escapeHtml(cat.badge)}</span>
+                <h3 class="menu-card-title">${formatBannerTitle(cat.title, cat.accentWord)}</h3>
               </div>
-              <img class="cat-banner-img" src="${cat.image}" alt="${escapeHtml(cat.title)}" loading="lazy" />
+              <img class="menu-card-img" src="${cat.image}" alt="${escapeHtml(cat.title)}" loading="lazy" />
             </div>
             <div class="menu-table-wrap">
               <table class="menu-table">
@@ -256,11 +262,11 @@
     grid.innerHTML = saucesData
       .map(
         (s) => `
-        <article class="sauce-card">
-          <div class="sauce-img-wrap">
+        <article class="sauce-item">
+          <div class="sauce-bowl">
             <img src="${s.image}" alt="${escapeHtml(s.name)}" loading="lazy" />
           </div>
-          <span class="sauce-level${s.level === "Ostry" ? " hot" : ""}">${escapeHtml(s.level)}</span>
+          <span class="sauce-tag${s.level === "Ostry" ? " hot" : ""}">${escapeHtml(s.level)}</span>
           <h3>${escapeHtml(s.name)}</h3>
           <p>${escapeHtml(s.note)}</p>
         </article>`
@@ -268,71 +274,7 @@
       .join("");
   }
 
-  /* -------------------------------------------------------
-     4. Galeria tablic menu + Lightbox
-     ------------------------------------------------------- */
-  function renderBoards() {
-    const grid = document.getElementById("boardsGrid");
-    if (!grid) return;
-
-    grid.innerHTML = boardsData
-      .map(
-        (b, idx) => `
-        <button type="button" class="board-card" data-board-idx="${idx}" aria-label="Powiększ tablicę: ${escapeHtml(b.title)}">
-          <div class="board-thumb">
-            <img src="${b.src}" alt="${escapeHtml(b.title)} — tablica menu KEBAB HUT BD" loading="lazy" />
-            <span class="board-zoom-pill">Powiększ</span>
-          </div>
-          <div class="board-meta">
-            <strong>${escapeHtml(b.title)}</strong>
-            <span>${escapeHtml(b.range)}</span>
-          </div>
-        </button>`
-      )
-      .join("");
-
-    grid.querySelectorAll(".board-card").forEach((card) => {
-      card.addEventListener("click", () => {
-        openLightbox(Number(card.dataset.boardIdx));
-      });
-    });
-  }
-
-  function openLightbox(index) {
-    currentBoardIdx = (index + boardsData.length) % boardsData.length;
-    const lb = document.getElementById("lightbox");
-    if (!lb) return;
-    updateLightboxContent();
-    lb.hidden = false;
-    document.body.style.overflow = "hidden";
-  }
-
-  function closeLightbox() {
-    const lb = document.getElementById("lightbox");
-    if (!lb) return;
-    lb.hidden = true;
-    document.body.style.overflow = "";
-  }
-
-  function updateLightboxContent() {
-    const board = boardsData[currentBoardIdx];
-    if (!board) return;
-    const img = document.getElementById("lightboxImg");
-    const title = document.getElementById("lightboxTitle");
-    const counter = document.getElementById("lightboxCounter");
-    const dl = document.getElementById("lightboxDownload");
-
-    if (img) {
-      img.src = board.src;
-      img.alt = `${board.title} — KEBAB HUT BD`;
-    }
-    if (title) title.textContent = `${board.title} (${board.range})`;
-    if (counter) counter.textContent = `${currentBoardIdx + 1} / ${boardsData.length}`;
-    if (dl) dl.href = board.src;
-  }
-
   function bindEvents() {
-    // Wyszukiwarka menu
     const searchInput = document.getElementById("menuSearch");
     const clearBtn = document.getElementById("clearSearch");
     const resetBtn = document.getElementById("resetFiltersBtn");
@@ -366,7 +308,6 @@
       });
     }
 
-    // Nawigacja mobilna
     const navToggle = document.getElementById("navToggle");
     const mobileNav = document.getElementById("mobileNav");
     if (navToggle && mobileNav) {
@@ -382,25 +323,6 @@
         });
       });
     }
-
-    // Lightbox
-    const lbClose = document.getElementById("lightboxClose");
-    const lbBackdrop = document.getElementById("lightboxBackdrop");
-    const lbPrev = document.getElementById("lightboxPrev");
-    const lbNext = document.getElementById("lightboxNext");
-
-    if (lbClose) lbClose.addEventListener("click", closeLightbox);
-    if (lbBackdrop) lbBackdrop.addEventListener("click", closeLightbox);
-    if (lbPrev) lbPrev.addEventListener("click", () => openLightbox(currentBoardIdx - 1));
-    if (lbNext) lbNext.addEventListener("click", () => openLightbox(currentBoardIdx + 1));
-
-    document.addEventListener("keydown", (e) => {
-      const lb = document.getElementById("lightbox");
-      if (!lb || lb.hidden) return;
-      if (e.key === "Escape") closeLightbox();
-      if (e.key === "ArrowLeft") openLightbox(currentBoardIdx - 1);
-      if (e.key === "ArrowRight") openLightbox(currentBoardIdx + 1);
-    });
   }
 
   function escapeHtml(str) {
@@ -416,6 +338,5 @@
   renderCategoryTabs();
   renderMenu();
   renderSauces();
-  renderBoards();
   bindEvents();
 })();

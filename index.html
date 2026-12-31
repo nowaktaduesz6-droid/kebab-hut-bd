@@ -6,8 +6,10 @@
   <title>KEBAB HUT BD Biłgoraj — Menu, ceny, godziny otwarcia i dojazd</title>
   <meta
     name="description"
-    content="KEBAB HUT BD w Biłgoraju (ul. Tadeusza Kościuszki 35) — pełne menu (45 pozycji), ceny, sosy, opcje wegetariańskie oraz godziny otwarcia (Pon–Sob 10:00–23:00, Ndz 12:00–22:00)."
+    content="KEBAB HUT BD w Biłgoraju (ul. Tadeusza Kościuszki 35) — pełne menu (45 pozycji), ceny, autorskie sosy oraz godziny otwarcia (Pon–Sob 10:00–23:00, Ndz 12:00–22:00)."
   />
+  <link rel="icon" type="image/png" href="assets/crops/logo-kh.png" />
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -39,40 +41,53 @@
     ]
   }
   </script>
-  <link rel="icon" type="image/png" href="assets/crops/logo-kh.png" />
 
-  <!-- Google Fonts z pełnym wsparciem polskich znaków (latin-ext) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Górny pasek lokalu -->
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <div class="top-strip-left">
+        <span><strong>Biłgoraj</strong>, ul. Tadeusza Kościuszki 35</span>
+        <span class="sep" aria-hidden="true">•</span>
+        <span>Pon–Sob 10:00–23:00</span>
+        <span class="sep" aria-hidden="true">•</span>
+        <span>Ndz 12:00–22:00</span>
+      </div>
+      <div class="top-strip-right">
+        <span class="live-status" id="liveStatusTop">Na miejscu i na wynos</span>
+      </div>
+    </div>
+  </div>
+
   <!-- Nawigacja -->
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="KEBAB HUT BD — strona główna">
-        <img src="assets/crops/logo-kh.png" alt="Logo KEBAB HUT BD" class="brand-logo" width="46" height="46" />
+        <img src="assets/crops/logo-kh.png" alt="Logo KEBAB HUT BD" class="brand-logo" width="48" height="48" />
         <div class="brand-text">
-          <span class="brand-name">KEBAB</span>
-          <span class="brand-sub">HUT BD</span>
+          <span class="brand-name">KEBAB HUT BD</span>
+          <span class="brand-city">BIŁGORAJ</span>
         </div>
       </a>
 
       <nav class="main-nav" aria-label="Główna nawigacja">
-        <a href="#hity">Specjały</a>
-        <a href="#menu">Pełne menu</a>
+        <a href="#specjaly">Specjały</a>
+        <a href="#menu">Karta menu</a>
         <a href="#sosy">Sosy</a>
-        <a href="#tablice">Tablice menu</a>
-        <a href="#kontakt">Kontakt i godziny</a>
+        <a href="#kontakt">Dojazd i godziny</a>
       </nav>
 
       <div class="header-actions">
-        <a href="tel:+48693597792" class="btn-header-info" id="headerPhoneLink">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <a href="tel:+48693597792" class="phone-cta" id="headerPhoneLink">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
           </svg>
           <span id="headerPhoneText">+48 693 597 792</span>
@@ -85,229 +100,183 @@
       </div>
     </div>
 
-    <!-- Menu mobilne -->
     <div class="mobile-nav" id="mobileNav" hidden>
       <div class="container mobile-nav-inner">
-        <a href="#hity">Specjały lokalu</a>
-        <a href="#menu">Pełne menu (45 pozycji)</a>
+        <a href="#specjaly">Specjały lokalu</a>
+        <a href="#menu">Karta menu (45 pozycji)</a>
         <a href="#sosy">Sosy do wyboru</a>
-        <a href="#tablice">Tablice menu (grafiki)</a>
-        <a href="#kontakt">Kontakt i godziny otwarcia</a>
+        <a href="#kontakt">Dojazd i godziny otwarcia</a>
+        <a href="tel:+48693597792" class="mobile-call">Zadzwoń: +48 693 597 792</a>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- Hero -->
+    <!-- Hero — styl gastronomiczny / street-food poster -->
     <section class="hero">
-      <div class="hero-bg-halftone" aria-hidden="true"></div>
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="hero-pill">
-            <span class="pill-dot"></span>
-            <span>Biłgoraj • ul. Tadeusza Kościuszki 35 • Na miejscu i na wynos</span>
-          </div>
-
-          <h1 class="hero-title">
-            KEBAB <span class="text-yellow">HUT</span> <span class="text-red">BD</span>
-            <span class="hero-title-sub">Solidne porcje. Prawdziwy smak.</span>
+      <div class="hero-texture" aria-hidden="true"></div>
+      <div class="container hero-layout">
+        <div class="hero-left">
+          <p class="hero-kicker">KEBAB HUT BD • BIŁGORAJ</p>
+          <h1 class="hero-heading">
+            ŚWIEŻE MIĘSO.<br />
+            <span class="highlight-yellow">SOLIDNE PORCJE.</span><br />
+            PRAWDZIWY KEBAB.
           </h1>
-
-          <p class="hero-lead">
-            Od klasycznej Pity i chrupiącej Bułki, przez Tortillę, Boxa i zapiekanego Kapsalona, aż po legendarnego
-            <strong>Kebab HUT Special MEGA 50 cm</strong>. Sprawdź pełne menu i odwiedź nasz lokal.
+          <p class="hero-desc">
+            Pita z grilla, gorąca tortilla, chrupiąca bułka, kubełek Box, zapiekany Kapsalon oraz nasz słynny
+            <strong>HUT Special MEGA 50 cm</strong>. Wpadnij na ul. Tadeusza Kościuszki 35 — zjedz na miejscu albo weź na wynos.
           </p>
 
-          <div class="hero-cta">
-            <a href="#menu" class="btn btn-primary">
-              <span>Zobacz pełne menu</span>
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
-              </svg>
-            </a>
-            <a href="#kontakt" class="btn btn-outline">
-              <span>Godziny i lokalizacja</span>
-            </a>
+          <div class="hero-buttons">
+            <a href="#menu" class="btn-solid">Przeglądaj kartę menu</a>
+            <a href="#kontakt" class="btn-ghost">Jak do nas trafić</a>
           </div>
-
-          <dl class="hero-stats">
-            <div class="stat-item">
-              <dt>Pozycji w menu</dt>
-              <dd>45</dd>
-            </div>
-            <div class="stat-item">
-              <dt>Sosy do wyboru</dt>
-              <dd>4</dd>
-            </div>
-            <div class="stat-item">
-              <dt>Opakowanie</dt>
-              <dd>1 zł</dd>
-            </div>
-            <div class="stat-item">
-              <dt>Opcje wege</dt>
-              <dd>Tak</dd>
-            </div>
-          </dl>
         </div>
 
-        <div class="hero-visual" aria-label="Galeria dań KEBAB HUT BD">
-          <div class="hero-collage">
-            <figure class="collage-card collage-main">
-              <img src="assets/crops/pita.jpg" alt="Pita Kebab z grilla — KEBAB HUT BD" />
-              <figcaption class="collage-badge">
-                <span class="badge-num">#6</span>
-                <div>
-                  <strong>HUT Special MEGA 50 cm</strong>
-                  <span>42 zł</span>
-                </div>
-              </figcaption>
-            </figure>
+        <div class="hero-right">
+          <div class="hero-stage">
+            <div class="stage-primary">
+              <img src="assets/crops/pita.jpg" alt="Pita Kebab — KEBAB HUT BD Biłgoraj" />
+              <div class="stamp-badge" aria-label="Kebab HUT Special MEGA 50 cm — 42 zł">
+                <span class="stamp-top">NR 6 • HIT</span>
+                <span class="stamp-mid">MEGA 50 CM</span>
+                <span class="stamp-price">42 ZŁ</span>
+              </div>
+            </div>
 
-            <figure class="collage-card collage-sub">
-              <img src="assets/crops/box.jpg" alt="Kebab Box z logo KH" />
-              <figcaption class="collage-tag">Box od 22 zł</figcaption>
-            </figure>
-
-            <figure class="collage-card collage-sub">
-              <img src="assets/crops/tortilla.jpg" alt="Tortilla Kebab" />
-              <figcaption class="collage-tag">Tortilla od 24 zł</figcaption>
-            </figure>
-
-            <figure class="collage-card collage-wide">
-              <img src="assets/crops/kapsalon.jpg" alt="Kapsalon zapiekany z serem" />
-              <figcaption class="collage-tag">Kapsalon od 25 zł</figcaption>
-            </figure>
+            <div class="stage-secondary">
+              <div class="stage-tile">
+                <img src="assets/crops/kapsalon.jpg" alt="Zapiekany Kapsalon z serem" />
+                <span>Kapsalon • od 25 zł</span>
+              </div>
+              <div class="stage-tile">
+                <img src="assets/crops/box.jpg" alt="Kebab Box z frytkami" />
+                <span>Kebab Box • od 22 zł</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Pasek informacyjny -->
-    <div class="info-ticker">
-      <div class="container info-ticker-inner">
-        <div class="ticker-item">
-          <span class="ticker-icon" aria-hidden="true">★</span>
-          <span><strong>Nr 6:</strong> Kebab HUT Special MEGA 50 cm — 42 zł</span>
-        </div>
-        <div class="ticker-item">
-          <span class="ticker-icon" aria-hidden="true">★</span>
-          <span><strong>Dla najmłodszych:</strong> Zestaw dziecięcy z napojem — 25 zł</span>
-        </div>
-        <div class="ticker-item">
-          <span class="ticker-icon" aria-hidden="true">★</span>
-          <span><strong>Na wynos:</strong> Opakowanie tylko 1 zł</span>
-        </div>
+    <!-- Kontrastowa wstęga gastronomiczna -->
+    <div class="brand-marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>PITA KEBAB</span><span class="dot">★</span>
+        <span>TORTILLA KEBAB</span><span class="dot">★</span>
+        <span>KAPSALON</span><span class="dot">★</span>
+        <span>BOX KEBAB</span><span class="dot">★</span>
+        <span>BUŁKA KEBAB</span><span class="dot">★</span>
+        <span>MEGA 50 CM</span><span class="dot">★</span>
+        <span>OPCJE WEGETARIAŃSKIE</span><span class="dot">★</span>
+        <span>ZESTAW DZIECIĘCY</span><span class="dot">★</span>
+        <span>PITA KEBAB</span><span class="dot">★</span>
+        <span>TORTILLA KEBAB</span><span class="dot">★</span>
+        <span>KAPSALON</span><span class="dot">★</span>
+        <span>BOX KEBAB</span><span class="dot">★</span>
+        <span>BUŁKA KEBAB</span><span class="dot">★</span>
+        <span>MEGA 50 CM</span><span class="dot">★</span>
+        <span>OPCJE WEGETARIAŃSKIE</span><span class="dot">★</span>
+        <span>ZESTAW DZIECIĘCY</span><span class="dot">★</span>
       </div>
     </div>
 
-    <!-- Hity lokalu -->
-    <section class="section section-featured" id="hity">
+    <!-- Specjały lokalu (pełne zdjęcia z ciemnym overlayem — jak w lokalu gastronomicznym) -->
+    <section class="section section-hits" id="specjaly">
       <div class="container">
-        <div class="section-head">
+        <div class="heading-row">
           <div>
-            <span class="eyebrow">Najczęściej wybierane</span>
-            <h2 class="section-title">Specjały <span class="accent-red">KEBAB HUT BD</span></h2>
+            <p class="section-kicker">Polecamy spróbować</p>
+            <h2 class="section-heading">Największe hity <span>Kebab Hut BD</span></h2>
           </div>
-          <p class="section-sub">
-            Wszystkie dania przygotowujemy na bieżąco. Wybierz swój ulubiony rozmiar — od małego po wersje MEGA.
-          </p>
+          <p class="section-note">Porcje przygotowywane na bieżąco ze świeżą surówką i wybranym sosem.</p>
         </div>
 
-        <div class="featured-grid">
-          <article class="featured-card">
-            <div class="featured-media">
-              <img src="assets/crops/pita.jpg" alt="Kebab HUT Special MEGA 50 cm" loading="lazy" />
-              <span class="featured-pill">Nr 6 • MEGA 50 cm</span>
-            </div>
-            <div class="featured-body">
-              <div class="featured-top">
-                <h3>Kebab HUT Special <span class="accent-red">MEGA 50 cm</span></h3>
-                <span class="featured-price">42 zł</span>
+        <div class="hits-grid">
+          <article class="hit-poster">
+            <img src="assets/crops/pita.jpg" alt="Kebab HUT Special MEGA 50 cm" loading="lazy" />
+            <div class="hit-overlay">
+              <div class="hit-tags">
+                <span class="hit-num">NR 6</span>
+                <span class="hit-price">42 zł</span>
               </div>
-              <p>Mięso, świeże warzywa, wybrany sos i ser — nasza popisowa półmetrowa porcja dla naprawdę głodnych.</p>
+              <h3>Kebab HUT Special MEGA 50 cm</h3>
+              <p>Mięso, warzywa, sos i ser — półmetrowa porcja dla naprawdę głodnych.</p>
             </div>
           </article>
 
-          <article class="featured-card">
-            <div class="featured-media">
-              <img src="assets/crops/kapsalon.jpg" alt="Kapsalon Super MEGA" loading="lazy" />
-              <span class="featured-pill">Nr 17 • Zapiekany</span>
-            </div>
-            <div class="featured-body">
-              <div class="featured-top">
-                <h3>Kapsalon Super <span class="accent-red">MEGA</span></h3>
-                <span class="featured-price">35 zł</span>
+          <article class="hit-poster">
+            <img src="assets/crops/kapsalon.jpg" alt="Kapsalon Super MEGA" loading="lazy" />
+            <div class="hit-overlay">
+              <div class="hit-tags">
+                <span class="hit-num">NR 17</span>
+                <span class="hit-price">35 zł</span>
               </div>
-              <p>Złociste frytki, soczyste mięso, roztopiony ser, chrupiąca surówka i sos. Dostępny także w wersji klasycznej (25 zł).</p>
+              <h3>Kapsalon Super MEGA</h3>
+              <p>Chrupiące frytki, soczyste mięso, zapiekany ser, surówka i sos.</p>
             </div>
           </article>
 
-          <article class="featured-card">
-            <div class="featured-media">
-              <img src="assets/crops/box.jpg" alt="Kebab Box MEGA" loading="lazy" />
-              <span class="featured-pill">Nr 20 • Kubełek</span>
-            </div>
-            <div class="featured-body">
-              <div class="featured-top">
-                <h3>Kebab Box <span class="accent-red">MEGA</span></h3>
-                <span class="featured-price">35 zł</span>
+          <article class="hit-poster">
+            <img src="assets/crops/bulka.jpg" alt="Bułka Kebab" loading="lazy" />
+            <div class="hit-overlay">
+              <div class="hit-tags">
+                <span class="hit-num">NR 21–24</span>
+                <span class="hit-price">od 24 zł</span>
               </div>
-              <p>Wygodny box pełen mięsa, frytek, surówki, sera i sosu — idealny na szybki obiad w biegu lub na wynos.</p>
+              <h3>Bułka Kebab z sezamem</h3>
+              <p>Chrupiąca bułka wypiekana na ciepło w wersji klasycznej, samo mięso, amerykańskiej lub holenderskiej.</p>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Pełne menu -->
+    <!-- Karta Menu -->
     <section class="section section-menu" id="menu">
       <div class="container">
-        <div class="section-head">
+        <div class="heading-row">
           <div>
-            <span class="eyebrow">Cennik w zł</span>
-            <h2 class="section-title">Pełne <span class="accent-red">Menu</span></h2>
+            <p class="section-kicker">Aktualny cennik w złotych</p>
+            <h2 class="section-heading">Karta <span>Menu</span></h2>
           </div>
-          <p class="section-sub">
-            Wszystkie 45 pozycji z naszych tablic menu. Numery w czerwonych kółkach odpowiadają numerom w lokalu.
+          <p class="section-note">
+            Wszystkie 45 pozycji — numery przy nazwach odpowiadają numeracji w lokalu.
           </p>
         </div>
 
-        <!-- Pasek wyszukiwania i filtrów kategorii -->
-        <div class="menu-controls">
-          <div class="search-wrap">
-            <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <!-- Pasek kategorii + dyskretne szukanie -->
+        <div class="menu-toolbar">
+          <div class="menu-tabs" id="categoryTabs" role="tablist" aria-label="Kategorie menu"></div>
+
+          <div class="menu-find">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
             </svg>
             <input
               type="search"
               id="menuSearch"
-              class="search-input"
-              placeholder="Szukaj dania, składnika lub numeru (np. ser, frytki, ayran, 6)..."
+              placeholder="Szukaj w menu (np. ser, 17, ayran)..."
               autocomplete="off"
             />
-            <button type="button" id="clearSearch" class="search-clear" hidden aria-label="Wyczyść wyszukiwanie">×</button>
-          </div>
-
-          <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Kategorie menu">
-            <!-- Wypełniane dynamicznie przez script.js -->
+            <button type="button" id="clearSearch" class="find-clear" hidden aria-label="Wyczyść wyszukiwanie">×</button>
           </div>
         </div>
 
-        <!-- Kontener sekcji menu -->
-        <div class="menu-categories" id="menuContainer">
-          <!-- Renderowane dynamicznie z config.js -->
-        </div>
+        <!-- Kategorie i pozycje -->
+        <div class="menu-grid" id="menuContainer"></div>
 
         <div class="menu-empty" id="menuEmpty" hidden>
-          <p>Nie znaleziono pozycji pasujących do frazy „<span id="emptyQuery"></span>”.</p>
-          <button type="button" class="btn btn-dark" id="resetFiltersBtn">Pokaż całe menu</button>
+          <p>Brak pozycji dla zapytania „<span id="emptyQuery"></span>”.</p>
+          <button type="button" class="btn-solid" id="resetFiltersBtn">Pokaż całą kartę</button>
         </div>
 
-        <!-- Pasek OPAKOWANIE 1 zł (wierny tablicy nr 3) -->
-        <div class="packaging-banner" role="note">
-          <div class="packaging-left">
-            <span class="packaging-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Pasek Opakowanie na wynos -->
+        <div class="packaging-bar" role="note">
+          <div class="packaging-info">
+            <span class="packaging-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
                 <path d="M3 6h18"/>
                 <path d="M16 10a4 4 0 0 1-8 0"/>
@@ -315,153 +284,91 @@
             </span>
             <div>
               <strong>OPAKOWANIE NA WYNOS</strong>
-              <span>Dotyczy zamówień pakowanych na wynos. Wszystkie ceny w menu podane są w złotych (PLN).</span>
+              <span>Wszystkie ceny podane są w złotych (PLN). Zapraszamy na miejscu i na wynos.</span>
             </div>
           </div>
-          <div class="packaging-price">1 zł</div>
+          <div class="packaging-cost">1 ZŁ</div>
         </div>
       </div>
     </section>
 
-    <!-- Sosy do wyboru -->
+    <!-- Sosy — ciemna, kontrastowa sekcja gastronomiczna -->
     <section class="section section-sauces" id="sosy">
       <div class="container">
-        <div class="section-head section-head-center">
-          <span class="eyebrow eyebrow-dark">Dopełnienie smaku</span>
-          <h2 class="section-title">Sosy <span class="accent-red">do wyboru</span></h2>
-          <p class="section-sub">
-            Dobierz swój ulubiony sos — możesz też poprosić o mieszany (np. łagodny z ostrym).
-          </p>
-        </div>
-
-        <div class="sauces-grid" id="saucesGrid">
-          <!-- Renderowane z config.js -->
-        </div>
-      </div>
-    </section>
-
-    <!-- Oryginalne tablice menu (grafiki przesłane przez właściciela) -->
-    <section class="section section-boards" id="tablice">
-      <div class="container">
-        <div class="section-head">
+        <div class="heading-row heading-row-dark">
           <div>
-            <span class="eyebrow">Wersja graficzna</span>
-            <h2 class="section-title">Tablice <span class="accent-red">Menu</span></h2>
+            <p class="section-kicker kicker-yellow">Dobierz pod swój smak</p>
+            <h2 class="section-heading">Nasze <span>Sosy</span></h2>
           </div>
-          <p class="section-sub">
-            Wolisz przejrzeć nasze oryginalne plansze z lokalu? Kliknij dowolną grafikę, aby powiększyć ją na cały ekran.
-          </p>
+          <p class="section-note">Do każdego kebaba i dania wybierasz sos — pojedynczy albo mieszany.</p>
         </div>
 
-        <div class="boards-grid" id="boardsGrid">
-          <!-- Renderowane z config.js -->
-        </div>
+        <div class="sauces-row" id="saucesGrid"></div>
       </div>
     </section>
 
-    <!-- Kontakt i godziny otwarcia -->
+    <!-- Kontakt, godziny i mapa 50/50 -->
     <section class="section section-contact" id="kontakt">
       <div class="container">
-        <div class="section-head">
+        <div class="heading-row">
           <div>
-            <span class="eyebrow">Odwiedź nas</span>
-            <h2 class="section-title">Kontakt i <span class="accent-red">godziny otwarcia</span></h2>
+            <p class="section-kicker">Wpadnij do lokalu</p>
+            <h2 class="section-heading">Lokalizacja i <span>Godziny</span></h2>
           </div>
-          <p class="section-sub">
-            Strona ma charakter informacyjny — nie prowadzimy sprzedaży online. Zapraszamy bezpośrednio do lokalu na miejscu lub po odbiór na wynos.
+          <p class="section-note">
+            Strona informacyjna — nie przyjmujemy zamówień przez internet. Zapraszamy bezpośrednio do lokalu.
           </p>
         </div>
 
-        <div class="placeholder-alert" id="placeholderNotice" hidden>
-          <strong>Informacja dla właściciela:</strong> Poniższy adres, telefon i godziny otwarcia to dane przykładowe. Zmień je w pliku <code>config.js</code>, aby zaktualizować całą stronę.
-        </div>
-
-        <div class="contact-grid">
-          <div class="contact-card">
-            <h3>Dane lokalu</h3>
-
-            <div class="contact-list">
-              <div class="contact-row">
-                <span class="contact-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
-                  </svg>
-                </span>
-                <div>
-                  <span class="contact-label">Adres</span>
-                  <strong id="contactAddress1">ul. Tadeusza Kościuszki 35</strong>
-                  <span class="contact-muted" id="contactAddress2">23-400 Biłgoraj</span>
-                </div>
-              </div>
-
-              <div class="contact-row">
-                <span class="contact-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-                  </svg>
-                </span>
-                <div>
-                  <span class="contact-label">Telefon</span>
-                  <a href="tel:+48693597792" class="contact-phone" id="contactPhone">+48 693 597 792</a>
-                </div>
-              </div>
-
-              <div class="contact-row" id="contactEmailRow" hidden>
-                <span class="contact-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                    <rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-                  </svg>
-                </span>
-                <div>
-                  <span class="contact-label">E-mail</span>
-                  <a href="#" id="contactEmail"></a>
-                </div>
-              </div>
+        <div class="visit-split">
+          <div class="visit-panel">
+            <div class="visit-status-row">
+              <span class="status-pill" id="liveStatusCard">Sprawdź godziny</span>
+              <span class="visit-tag">Na miejscu i na wynos</span>
             </div>
 
-            <div class="contact-highlights" id="contactHighlights">
-              <!-- Wypełniane z config.js -->
+            <div class="visit-block">
+              <span class="visit-label">Adres lokalu</span>
+              <p class="visit-big" id="contactAddress1">ul. Tadeusza Kościuszki 35</p>
+              <p class="visit-sub" id="contactAddress2">23-400 Biłgoraj</p>
             </div>
 
-            <div class="contact-actions">
-              <a href="https://www.google.com/maps/search/?api=1&query=KEBAB+HUT+BD+Tadeusza+Ko%C5%9Bciuszki+35+23-400+Bi%C5%82goraj" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="mapsBtn">
-                <span>Wyznacz trasę w Google Maps</span>
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/>
-                </svg>
+            <div class="visit-block">
+              <span class="visit-label">Telefon</span>
+              <a href="tel:+48693597792" class="visit-phone" id="contactPhone">+48 693 597 792</a>
+            </div>
+
+            <div class="visit-block">
+              <span class="visit-label">Godziny otwarcia</span>
+              <ul class="visit-hours" id="hoursList">
+                <li><span>Poniedziałek – Sobota</span><strong>10:00 – 23:00</strong></li>
+                <li><span>Niedziela</span><strong>12:00 – 22:00</strong></li>
+              </ul>
+            </div>
+
+            <div class="visit-actions">
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=KEBAB+HUT+BD+Tadeusza+Ko%C5%9Bciuszki+35+23-400+Bi%C5%82goraj"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-solid"
+                id="mapsBtn"
+              >
+                Wyznacz trasę w Google Maps
               </a>
+              <a href="tel:+48693597792" class="btn-outline-dark">Zadzwoń</a>
             </div>
           </div>
 
-          <div class="hours-card">
-            <div class="hours-head">
-              <h3>Godziny otwarcia</h3>
-              <span class="hours-badge">7 dni w tygodniu</span>
-            </div>
-
-            <ul class="hours-list" id="hoursList">
-              <!-- Renderowane z config.js -->
-            </ul>
-
-            <div class="hours-note">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="16" y2="12"/><line x1="12" x2="12.01" y1="8" y2="8"/>
-              </svg>
-              <p>
-                Zamówienia realizujemy na miejscu w lokalu oraz na wynos. Brak sprzedaży przez internet.
-              </p>
-            </div>
+          <div class="visit-map">
+            <iframe
+              title="Mapa dojazdu — KEBAB HUT BD, ul. Tadeusza Kościuszki 35, Biłgoraj"
+              src="https://maps.google.com/maps?q=KEBAB%20HUT%20BD%20Tadeusza%20Ko%C5%9Bciuszki%2035%2023-400%20Bi%C5%82goraj&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
           </div>
-        </div>
-
-        <div class="map-card">
-          <iframe
-            title="Mapa dojazdu — KEBAB HUT BD, ul. Tadeusza Kościuszki 35, Biłgoraj"
-            src="https://maps.google.com/maps?q=KEBAB%20HUT%20BD%20Tadeusza%20Ko%C5%9Bciuszki%2035%2023-400%20Bi%C5%82goraj&t=&z=16&ie=UTF8&iwloc=&output=embed"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            allowfullscreen
-          ></iframe>
         </div>
       </div>
     </section>
@@ -469,54 +376,23 @@
 
   <!-- Stopka -->
   <footer class="site-footer">
-    <div class="container footer-inner">
+    <div class="container footer-grid">
       <div class="footer-brand">
-        <img src="assets/crops/logo-kh.png" alt="Logo KEBAB HUT BD" width="44" height="44" />
+        <img src="assets/crops/logo-kh.png" alt="Logo KEBAB HUT BD" width="46" height="46" />
         <div>
           <strong>KEBAB HUT BD</strong>
-          <span>ul. Tadeusza Kościuszki 35, 23-400 Biłgoraj • Strona informacyjna</span>
+          <span>ul. Tadeusza Kościuszki 35, 23-400 Biłgoraj</span>
         </div>
       </div>
 
-      <nav class="footer-links" aria-label="Nawigacja w stopce">
-        <a href="#hity">Specjały</a>
-        <a href="#menu">Menu</a>
-        <a href="#sosy">Sosy</a>
-        <a href="#tablice">Tablice menu</a>
-        <a href="#kontakt">Kontakt</a>
-      </nav>
+      <div class="footer-mid">
+        <span>Pon–Sob: 10:00–23:00 • Ndz: 12:00–22:00</span>
+        <a href="tel:+48693597792">+48 693 597 792</a>
+      </div>
 
-      <p class="footer-copy">© <span id="footerYear">2026</span> KEBAB HUT BD. Wszelkie prawa zastrzeżone.</p>
+      <p class="footer-copy">© <span id="footerYear">2026</span> KEBAB HUT BD</p>
     </div>
   </footer>
-
-  <!-- Lightbox do powiększania oryginalnych tablic menu -->
-  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
-    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
-    <div class="lightbox-dialog">
-      <div class="lightbox-bar">
-        <div>
-          <strong id="lightboxTitle">Tablica menu</strong>
-          <span id="lightboxCounter">1 / 5</span>
-        </div>
-        <div class="lightbox-controls">
-          <a id="lightboxDownload" href="#" download class="lightbox-btn" title="Pobierz grafikę">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>
-            </svg>
-            <span>Pobierz</span>
-          </a>
-          <button type="button" id="lightboxClose" class="lightbox-btn lightbox-close" aria-label="Zamknij podgląd">✕</button>
-        </div>
-      </div>
-
-      <div class="lightbox-stage">
-        <button type="button" id="lightboxPrev" class="lightbox-nav prev" aria-label="Poprzednia tablica">‹</button>
-        <img id="lightboxImg" src="" alt="" />
-        <button type="button" id="lightboxNext" class="lightbox-nav next" aria-label="Następna tablica">›</button>
-      </div>
-    </div>
-  </div>
 
   <script src="config.js"></script>
   <script src="script.js"></script>
