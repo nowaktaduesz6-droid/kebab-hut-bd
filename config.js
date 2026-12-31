@@ -6,21 +6,21 @@ window.SITE_CONFIG = {
   brandName: "KEBAB HUT BD",
   tagline: "Prawdziwy kebab — na miejscu i na wynos",
 
-  // Zmień poniższe dane na docelowe dane swojego lokalu:
+  // Dane lokalu KEBAB HUT BD w Biłgoraju
   contact: {
-    addressLine1: "ul. Przykładowa 12",
-    addressLine2: "00-000 Twoje Miasto",
-    phoneDisplay: "+48 000 000 000",
-    phoneHref: "tel:+48000000000",
-    email: "", // opcjonalnie, np. "kontakt@kebabhutbd.pl"
-    googleMapsUrl: "https://maps.google.com/?q=Kebab+Hut+BD",
-    facebookUrl: "", // opcjonalnie, np. "https://facebook.com/..."
-    instagramUrl: "", // opcjonalnie, np. "https://instagram.com/..."
+    addressLine1: "ul. Tadeusza Kościuszki 35",
+    addressLine2: "23-400 Biłgoraj",
+    phoneDisplay: "+48 693 597 792",
+    phoneHref: "tel:+48693597792",
+    email: "",
+    googleMapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=KEBAB+HUT+BD+Tadeusza+Ko%C5%9Bciuszki+35+23-400+Bi%C5%82goraj",
+    facebookUrl: "",
+    instagramUrl: "",
   },
 
   hours: [
-    { days: "Poniedziałek – Czwartek", time: "11:00 – 22:00" },
-    { days: "Piątek – Sobota", time: "11:00 – 23:00" },
+    { days: "Poniedziałek – Sobota", time: "10:00 – 23:00" },
     { days: "Niedziela", time: "12:00 – 22:00" },
   ],
 
@@ -33,7 +33,7 @@ window.SITE_CONFIG = {
   ],
 
   // Ustaw na false, gdy uzupełnisz już prawdziwy adres, telefon i godziny otwarcia
-  showPlaceholderNotice: true,
+  showPlaceholderNotice: false,
 };
 
 /**
