@@ -33,6 +33,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 86px;
+  overflow-x: clip;
 }
 
 body {
@@ -791,6 +792,7 @@ button {
   background: var(--white);
   border: 2px solid var(--ink);
   box-shadow: 5px 5px 0 rgba(21, 20, 18, 0.14);
+  min-width: 0;
 }
 
 .menu-card.span-wide {
@@ -1331,7 +1333,7 @@ button {
   }
 
   .menu-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .menu-card.span-wide {
