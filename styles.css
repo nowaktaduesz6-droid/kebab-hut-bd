@@ -49,6 +49,16 @@ body {
 img {
   max-width: 100%;
   display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+
+.hero-stage img,
+.hit-poster img,
+.menu-card-img,
+.sauce-bowl img {
+  pointer-events: none;
 }
 
 a {
@@ -602,7 +612,8 @@ button {
 
 .hit-poster {
   position: relative;
-  min-height: 320px;
+  min-height: 245px;
+  max-height: 270px;
   overflow: hidden;
   border: 2px solid var(--ink);
   box-shadow: var(--shadow-poster);
@@ -617,11 +628,6 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.45s ease;
-}
-
-.hit-poster:hover img {
-  transform: scale(1.06);
 }
 
 .hit-overlay {
@@ -1059,9 +1065,11 @@ button {
   transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
-.sauce-item:hover {
-  transform: translateY(-4px);
-  border-color: var(--yellow);
+@media (hover: hover) and (pointer: fine) {
+  .sauce-item:hover {
+    transform: translateY(-4px);
+    border-color: var(--yellow);
+  }
 }
 
 .sauce-bowl {
@@ -1323,13 +1331,77 @@ button {
     grid-template-columns: 1fr;
   }
 
+  .hero-stage {
+    max-width: 480px;
+  }
+
+  .stage-primary {
+    max-height: 220px;
+    overflow: hidden;
+    box-shadow: 6px 6px 0 var(--red);
+  }
+
+  .stage-tile {
+    max-height: 110px;
+  }
+
   .stamp-badge {
     right: 10px;
     bottom: 10px;
+    transform: none;
   }
 
   .hits-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+
+  .hit-poster {
+    display: grid;
+    grid-template-columns: 104px 1fr;
+    align-items: stretch;
+    min-height: 104px;
+    max-height: none;
+    box-shadow: 4px 4px 0 rgba(21, 20, 18, 0.85);
+  }
+
+  .hit-poster img {
+    position: static;
+    width: 104px;
+    height: 100%;
+    min-height: 104px;
+  }
+
+  .hit-overlay {
+    padding: 0.7rem 0.9rem;
+    background: var(--ink);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .hit-tags {
+    margin-bottom: 0.3rem;
+  }
+
+  .hit-num {
+    font-size: 0.72rem;
+    padding: 0.14rem 0.45rem;
+  }
+
+  .hit-price {
+    font-size: 0.95rem;
+    padding: 0.14rem 0.48rem;
+  }
+
+  .hit-overlay h3 {
+    font-size: 1.12rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .hit-overlay p {
+    font-size: 0.8rem;
+    line-height: 1.35;
   }
 
   .menu-grid {
@@ -1392,7 +1464,7 @@ button {
 
   .stage-primary {
     aspect-ratio: 16 / 8.5;
-    max-height: 195px;
+    max-height: 175px;
     box-shadow: 5px 5px 0 var(--red);
     overflow: hidden;
   }
@@ -1400,77 +1472,25 @@ button {
   .stamp-badge {
     right: 8px;
     bottom: 8px;
-    padding: 0.38rem 0.65rem;
+    padding: 0.35rem 0.6rem;
     transform: none;
   }
 
   .stamp-mid {
-    font-size: 0.95rem;
+    font-size: 0.92rem;
   }
 
   .stamp-price {
-    font-size: 1.15rem;
+    font-size: 1.1rem;
   }
 
   .stage-tile {
-    max-height: 105px;
+    max-height: 92px;
   }
 
   .stage-tile span {
-    font-size: 0.76rem;
-    padding: 0.22rem 0.5rem;
-  }
-
-  .hits-grid {
-    grid-template-columns: 1fr;
-    gap: 0.8rem;
-  }
-
-  .hit-poster {
-    display: grid;
-    grid-template-columns: 112px 1fr;
-    align-items: stretch;
-    min-height: 112px;
-    box-shadow: 4px 4px 0 rgba(21, 20, 18, 0.85);
-  }
-
-  .hit-poster img {
-    position: static;
-    width: 112px;
-    height: 100%;
-    min-height: 112px;
-  }
-
-  .hit-overlay {
-    padding: 0.72rem 0.9rem;
-    background: var(--ink);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-
-  .hit-tags {
-    margin-bottom: 0.32rem;
-  }
-
-  .hit-num {
-    font-size: 0.72rem;
-    padding: 0.14rem 0.45rem;
-  }
-
-  .hit-price {
-    font-size: 0.96rem;
-    padding: 0.14rem 0.48rem;
-  }
-
-  .hit-overlay h3 {
-    font-size: 1.12rem;
-    margin-bottom: 0.2rem;
-  }
-
-  .hit-overlay p {
-    font-size: 0.8rem;
-    line-height: 1.35;
+    font-size: 0.74rem;
+    padding: 0.2rem 0.48rem;
   }
 
   .menu-card-head {
