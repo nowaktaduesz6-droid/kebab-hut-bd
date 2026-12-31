@@ -41,6 +41,7 @@ body {
   background: var(--paper);
   color: var(--ink);
   line-height: 1.55;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -1370,10 +1371,104 @@ button {
   .heading-row {
     flex-direction: column;
     align-items: flex-start;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.85rem;
+  }
+
+  .section {
+    padding: 2.75rem 0;
+  }
+
+  .hero {
+    padding: 2.25rem 0 2.5rem;
+  }
+
+  .hero-desc {
+    margin: 1rem 0 1.4rem;
+    font-size: 0.96rem;
+  }
+
+  .stage-primary {
+    aspect-ratio: 16 / 8.5;
+    max-height: 195px;
+    box-shadow: 5px 5px 0 var(--red);
+    overflow: hidden;
+  }
+
+  .stamp-badge {
+    right: 8px;
+    bottom: 8px;
+    padding: 0.38rem 0.65rem;
+    transform: none;
+  }
+
+  .stamp-mid {
+    font-size: 0.95rem;
+  }
+
+  .stamp-price {
+    font-size: 1.15rem;
+  }
+
+  .stage-tile {
+    max-height: 105px;
+  }
+
+  .stage-tile span {
+    font-size: 0.76rem;
+    padding: 0.22rem 0.5rem;
   }
 
   .hits-grid {
     grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+
+  .hit-poster {
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    align-items: stretch;
+    min-height: 112px;
+    box-shadow: 4px 4px 0 rgba(21, 20, 18, 0.85);
+  }
+
+  .hit-poster img {
+    position: static;
+    width: 112px;
+    height: 100%;
+    min-height: 112px;
+  }
+
+  .hit-overlay {
+    padding: 0.72rem 0.9rem;
+    background: var(--ink);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .hit-tags {
+    margin-bottom: 0.32rem;
+  }
+
+  .hit-num {
+    font-size: 0.72rem;
+    padding: 0.14rem 0.45rem;
+  }
+
+  .hit-price {
+    font-size: 0.96rem;
+    padding: 0.14rem 0.48rem;
+  }
+
+  .hit-overlay h3 {
+    font-size: 1.12rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .hit-overlay p {
+    font-size: 0.8rem;
+    line-height: 1.35;
   }
 
   .menu-card-head {
@@ -1419,7 +1514,26 @@ button {
 
 @media (max-width: 480px) {
   .sauces-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .sauce-item {
+    padding: 1.05rem 0.75rem;
+  }
+
+  .sauce-bowl {
+    width: 82px;
+    height: 82px;
+    margin-bottom: 0.7rem;
+  }
+
+  .sauce-item h3 {
+    font-size: 1.15rem;
+  }
+
+  .sauce-item p {
+    font-size: 0.78rem;
   }
 
   .hero-buttons .btn-solid,
